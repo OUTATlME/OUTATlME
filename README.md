@@ -12,10 +12,11 @@ I build **[SCORESIST](https://www.scoresist.com)**, a live sports app for footba
 ## What it does
 
 - **Live scores that keep up.** Every live match on one screen, refreshed every 15 seconds, with goals, cards and substitutions as they happen.
-- **A full match centre.** Stadium photo, scorers, statistics, player ratings, head-to-head, absences and official highlight videos where available.
+- **A full match centre.** Stadium photo, scorers, statistics, player ratings, head-to-head and absences.
+- **Every moment on video.** Official highlights, goal clips right on the match timeline, and a Videos tab with key moments and interviews, wherever they play in your country.
 - **Lineups on the pitch.** Formations, player photos, ratings and match events in one view.
 - **Standings with context.** Qualification zones, recent form, home and away tables, and live league positions next to each score.
-- **Built for fans.** Google sign-in, favourites synced across devices, goal and lineup alerts on your phone, live match chat, fan ratings, share cards and themes in your club's colours.
+- **Built for fans.** Google sign-in, favourites synced across devices, goal and lineup alerts on your phone, an on-screen banner when a match you follow has a goal or a red card, live match chat, fan ratings, share cards and themes in your club's colours.
 
 <img src="https://raw.githubusercontent.com/OUTATlME/OUTATlME/main/assets/screens.png" alt="SCORESIST on Android: match day, a match centre, a lineup and fan mode in club colours" width="100%">
 
@@ -25,13 +26,14 @@ I build **[SCORESIST](https://www.scoresist.com)**, a live sports app for footba
 
 - **App:** Flutter, Riverpod and GoRouter for Android (iOS later).
 - **Website:** SvelteKit on Cloudflare Workers, with pages search engines can read.
-- **API:** NestJS and TypeScript on PostgreSQL with Prisma.
-- **Data:** commercial sports data feeds, synced by background jobs that share a fixed request budget.
+- **Live layer:** live scores, goal banners and match chat reach every open screen through Cloudflare Workers and Durable Objects; the server produces, Cloudflare distributes. Tested with 100,000 simultaneous live connections.
+- **API:** NestJS and TypeScript on PostgreSQL with Prisma, split into API copies, a background worker and a dedicated notification sender.
+- **Data:** commercial sports data feeds and official YouTube channels, synced by background jobs that share a fixed request budget.
 - **Accounts:** Supabase Auth with Google sign-in, and row-level security on every table.
 - **Alerts:** Firebase Cloud Messaging for phone notifications.
 - **Delivery:** GitHub Actions checks every change; the website ships to Cloudflare and the API to Railway.
 
-Since August 2026: **700+ merged pull requests** and **4,000+ automated tests** running on every change.
+Since August 2026: **900+ merged pull requests** and **5,000+ automated tests** running on every change.
 
 ## How I work
 
